@@ -54,7 +54,7 @@ setInterval(async () => {
   try {
     const [today] = await db.query(`
       SELECT CAST(SUM(in_count) AS UNSIGNED) as total_in, SUM(out_count) as total_out 
-      FROM counts WHERE DATE(timestamp)=DATE(CONVERT_TZ(NOW(), '+00:00', '+05:30'))
+      FROM counts WHERE DATE(CONVERT_TZ(timestamp,'+00:00','+05:30')) = DATE(NOW())
     `);
 
     const [hour] = await db.query(`
@@ -62,7 +62,7 @@ setInterval(async () => {
       CAST(SUM(in_count) AS UNSIGNED) as in_count, 
       SUM(out_count) as out_count 
       FROM counts 
-      WHERE DATE(timestamp)=DATE(CONVERT_TZ(NOW(), '+00:00', '+05:30'))
+      WHERE DATE(CONVERT_TZ(timestamp,'+00:00','+05:30')) = DATE(NOW())
       GROUP BY hour
     `);
 
@@ -71,7 +71,7 @@ setInterval(async () => {
       CAST(SUM(in_count) AS UNSIGNED) as in_count, 
       SUM(out_count) as out_count 
       FROM counts 
-      WHERE DATE(timestamp)=DATE(CONVERT_TZ(NOW(), '+00:00', '+05:30'))
+      WHERE DATE(CONVERT_TZ(timestamp,'+00:00','+05:30')) = DATE(NOW())
       GROUP BY minute
       ORDER BY minute
     `);
